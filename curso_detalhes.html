@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title id="detailTitle">Detalhes do Curso | VigiaLabs</title>
+    <link rel="stylesheet" href="cursos.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        /* [ ... ESTILOS CSS BASE ... ] */
+        
+        :root {
+            --bg-dark: #121214; 
+            --panel: #1A1A1D; 
+            --card-bg: #212124; 
+            --text-color: #E0E0E0; 
+            --muted: #888888; 
+            --accent: #2FD074; 
+            --accent-2: #4CAF50; 
+            --border-color: #333333; 
+            --shadow-sm: 0 4px 8px rgba(0, 0, 0, 0.4); 
+            --radius: 12px; 
+            --accent-rgb: 47, 208, 116; 
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: var(--bg-dark); 
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: var(--bg-dark); 
+            border-radius: var(--radius);
+        }
+
+        .header {
+            background-color: var(--panel);
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: var(--accent);
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+
+        .nav .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .nav .nav-link i {
+            margin-right: 8px;
+        }
+
+        .nav .nav-link:hover {
+            background-color: rgba(var(--accent-rgb), 0.1); 
+            color: var(--accent);
+        }
+
+        .details-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .course-header {
+            background-color: var(--panel);
+            padding: 30px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            min-height: 250px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end; 
+            position: relative;
+            overflow: hidden; 
+            background-size: cover;
+            background-position: center;
+        }
+
+        .course-header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5); 
+            z-index: 1;
+        }
+        
+        .course-header h1, .course-header .sub-heading, .course-header div {
+            position: relative;
+            z-index: 2;
+            color: #fff; 
+        }
+
+        .course-header h1 {
+            font-size: 38px;
+            color: #fff; 
+            margin-bottom: 10px;
+            background: rgba(18, 18, 20, 0.7); 
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+        .course-header .sub-heading {
+            font-size: 18px;
+            color: var(--text-color);
+            background: rgba(18, 18, 20, 0.7); 
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .info-badge {
+            display: inline-flex;
+            align-items: center;
+            background-color: rgba(47, 208, 116, 0.1);
+            color: var(--accent);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-right: 15px;
+            margin-top: 10px;
+        }
+        .info-badge i { margin-right: 5px; }
+
+        .content-section h2 {
+            font-size: 24px;
+            color: #fff;
+            margin-top: 30px;
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+
+        .content-main p {
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+
+        .module-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+        .module-list li {
+            background-color: var(--card-bg);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--accent-2);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            transition: transform 0.2s ease;
+        }
+        .module-list li:hover {
+            transform: translateY(-3px);
+        }
+        .module-list strong { color: #fff; display: block; margin-bottom: 5px; font-size: 1.1em; }
+        .module-list span { color: var(--muted); font-size: 14px; }
+        
+        .sidebar-panel {
+            background: linear-gradient(145deg, var(--card-bg), var(--panel));
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+        }
+
+        .sidebar-panel h3 {
+            color: var(--accent);
+            font-size: 22px;
+            margin-top: 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .price-tag {
+            font-size: 36px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: baseline;
+        }
+        .price-tag small {
+            font-size: 18px;
+            color: var(--muted);
+            margin-left: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--panel);
+            color: #fff;
+            font-size: 16px;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(47, 208, 116, 0.3);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-decoration: none;
+            border: none;
+        }
+        .btn.primary {
+            background-color: var(--accent);
+            color: var(--bg-dark); 
+        }
+        .btn.primary:hover {
+            background-color: #26b360; 
+            transform: translateY(-2px);
+        }
+        .btn.secondary {
+            background-color: var(--card-bg);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+        .btn.secondary:hover {
+            background-color: rgba(47, 208, 116, 0.1);
+        }
+        
+        /* [ ... ESTILOS DE MODAL E ANIMAÇÃO ... ] */
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            position: relative; 
+            overflow: hidden; 
+        }
+
+        .modal-overlay.visible .modal-content {
+            transform: translateY(0);
+        }
+
+        .success-icon-wrapper {
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px auto;
+            position: relative;
+            overflow: hidden;
+            transform: scale(0);
+            animation: popIn 0.5s forwards cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .success-icon {
+            color: var(--bg-dark);
+            font-size: 60px;
+            transform: scale(0);
+            animation: checkmarkScale 0.4s forwards 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            60% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes checkmarkScale {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        .modal-content h4 {
+            color: var(--accent);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .modal-content p {
+            color: var(--text-color);
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            opacity: 0;
+            animation: confetti-fall 2s ease-out forwards;
+        }
+        .confetti:nth-child(2n) { background-color: #FFD700; } 
+        .confetti:nth-child(3n) { background-color: #FF6347; } 
+        .confetti:nth-child(4n) { background-color: #6A5ACD; } 
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translate(var(--x), var(--y)) rotateZ(0deg) scale(0);
+                opacity: 1;
+            }
+            20% {
+                transform: translate(var(--x), var(--y)) rotateZ(var(--r)) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--x-end), 100vh) rotateZ(var(--r-end)) scale(0.5);
+                opacity: 0;
+            }
+        }
+        
+        /* [ ... RESTANTE DO CSS RESPONSIVO OMITIDO ... ] */
+        @media (max-width: 900px) {
+            .details-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar-panel {
+                position: static;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div id="successModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="success-icon-wrapper">
+                <i class="fas fa-check success-icon"></i>
+            </div>
+            <h4>Matrícula Concluída!</h4>
+            <p>Parabéns! Sua matrícula foi enviada com sucesso. Você pode verificar os detalhes no seu perfil.</p>
+            <button id="closeModalBtn" class="btn primary">Voltar ao Catálogo</button> 
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-microchip"></i>
+                <span class="brand-name">VigiaLabs</span>
+            </div>
+            <nav class="nav">
+                <a href="cursos.html" class="nav-link"><i class="fas fa-arrow-left"></i> Voltar ao Catálogo</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="dashboard-container" id="courseDetailsContainer">
+        <p style="text-align: center; color: var(--muted); margin-top: 50px;">Carregando detalhes do curso...</p>
+    </main>
+    
+    <script>
+        // -------------------------------------------------------------
+        // 💡 BASE DE DADOS E VARIÁVEIS DE SESSÃO
+        // -------------------------------------------------------------
+        
+        const STORAGE_KEY_USER = 'vigialabs_user';
+        const STORAGE_KEY_SESSION = 'vigialabs_session_active';
+
+        const coursesData = [
+            {
+                id: 'informatica',
+                title: 'Técnico em Informática e Desenvolvimento de Sistemas',
+                description: 'O curso Técnico em Informática e Desenvolvimento de Sistemas da VigiaLabs é a porta de entrada para uma carreira sólida em tecnologia. Você aprenderá a desenvolver soluções de software, gerenciar bancos de dados e aplicar metodologias ágeis de projeto. Foco em prática e projetos reais.',
+                details: 'Este curso é ideal para quem busca uma formação técnica rápida e de alta empregabilidade, capacitando o aluno para atuar como desenvolvedor júnior, analista de suporte ou técnico em manutenção de sistemas.',
+                cargaHoraria: '800h',
+                duracao: '18 meses',
+                price: 'R$ 199,90',
+                image: 'https://s5.static.brasilescola.uol.com.br/vestibular/2020/11/analise-desenvolvimento-sistema.jpg',
+                modules: [
+                    { title: 'Módulo 1: Fundamentos de Hardware e Redes', content: 'Montagem, manutenção de PCs e configuração básica de TCP/IP.' },
+                    { title: 'Módulo 2: Lógica de Programação e Estrutura de Dados', content: 'Algoritmos, variáveis, POO com Python ou Java.' },
+                    { title: 'Módulo 3: Desenvolvimento Web (Front-end e Back-end)', content: 'HTML5, CSS3, JavaScript, Node.js e APIs RESTful.' },
+                    { title: 'Módulo 4: Banco de Dados e Segurança', content: 'Modelagem de dados, SQL, MySQL/PostgreSQL e práticas de segurança digital.' }
+                ]
+            },
+            {
+                id: 'mecanica',
+                title: 'Técnico em Mecânica ou Mecatrônica',
+                description: 'Este curso prepara você para a manutenção industrial, automação e sistemas robóticos, essenciais para a indústria 4.0.',
+                details: 'Foco na operação e programação de máquinas CNC, controle de qualidade e gestão de processos industriais.',
+                cargaHoraria: '1200h',
+                duracao: '24 meses',
+                price: 'R$ 249,90',
+                image: 'https://westgroup.me/wp-content/uploads/2019/02/tecnico-em-mecatronica.jpg',
+                modules: [
+                    { title: 'Módulo 1: Desenho Técnico Mecânico', content: 'Leitura e interpretação de projetos 2D e 3D.' },
+                    { title: 'Módulo 2: Processos de Fabricação e Usinagem', content: 'Fresagem, torneamento e soldagem.' }
+                ]
+            },
+            {
+                id: 'eletrica',
+                title: 'Técnico em Elétrica ou Eletromecânica',
+                description: 'Formação completa em sistemas elétricos de potência e comando, ideal para o setor industrial.',
+                details: 'Você aprenderá sobre instalações, manutenção preventiva e corretiva, e normas de segurança (NR10).',
+                cargaHoraria: '1000h',
+                duracao: '20 meses',
+                price: 'R$ 219,90',
+                image: 'https://www.proofead.com.br/noticias/wp-content/uploads/2023/06/electrician-working-near-board-with-wires-installation-connection-electrics_169016-5876.jpg',
+                modules: [
+                    { title: 'Módulo 1: Eletricidade Básica e Circuitos', content: 'Teoria e prática de circuitos AC/DC.' },
+                    { title: 'Módulo 2: Comandos Elétricos e PLCs', content: 'Montagem de painéis e programação de CLPs.' }
+                ]
+            },
+            {
+                id: 'marketing',
+                title: 'Técnico em Marketing',
+                description: 'Crie e execute campanhas de marketing digital de alto impacto.',
+                details: 'Foco em SEO, Google Ads, Meta Ads, análise de métricas e criação de conteúdo estratégico.',
+                cargaHoraria: '600h',
+                duracao: '12 meses',
+                price: 'R$ 179,90',
+                image: 'https://images.unsplash.com/photo-1542435503-914c69cde619?q=80&w=1500&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                modules: [
+                    { title: 'Módulo 1: Fundamentos de Marketing Digital', content: 'Jornada do cliente e funil de vendas.' },
+                    { title: 'Módulo 2: Criação e Gestão de Conteúdo', content: 'Copywriting e planejamento editorial.' }
+                ]
+            },
+            {
+                id: 'administracao',
+                title: 'Técnico em Administração ou Serviços de Escritório / Gestão',
+                description: 'Desenvolva habilidades essenciais para a gestão empresarial e rotinas de escritório.',
+                details: 'Contempla finanças, RH, logística e organização de documentos digitais e físicos.',
+                cargaHoraria: '800h',
+                duracao: '16 meses',
+                price: 'R$ 189,90',
+                image: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1500&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                modules: [
+                    { title: 'Módulo 1: Rotinas Administrativas', content: 'Documentação, arquivamento e comunicação empresarial.' },
+                    { title: 'Módulo 2: Gestão Financeira Básica', content: 'Controle de fluxo de caixa e orçamentos.' }
+                ]
+            },
+            {
+                id: 'logistica',
+                title: 'Qualificação Profissional em Logística ou Transporte',
+                description: 'Especialização em otimização de estoque, transporte e cadeia de suprimentos (supply chain).',
+                details: 'Ideal para quem busca atuar em armazéns, centros de distribuição ou transportadoras.',
+                cargaHoraria: '400h',
+                duracao: '8 meses',
+                price: 'R$ 159,90',
+                image: 'https://images.unsplash.com/photo-1582213782172-aceb85a306c2?q=80&w=1500&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                modules: [
+                    { title: 'Módulo 1: Gestão de Estoque e Armazenagem', content: 'Métodos de inventário e organização de CDs.' },
+                    { title: 'Módulo 2: Planejamento de Rotas e Fretes', content: 'Cálculo de custos e otimização de transporte.' }
+                ]
+            }
+        ];
+
+        let currentCourseTitle = ''; 
+        let currentCourseId = ''; 
+
+        // -------------------------------------------------------------
+        // FUNÇÕES DE UTILIDADE E GERAÇÃO DE ID
+        // -------------------------------------------------------------
+        const getUrlParameter = (name) => {
+            // 🚀 USO DA API MODERNA E CONFIÁVEL URLSearchParams
+            const params = new URLSearchParams(window.location.search);
+            return params.get(name) || '';
+        };
+        
+        /**
+         * Gera um número de matrícula único.
+         */
+        const generateMatriculaId = () => {
+            const timestamp = Date.now().toString(36).toUpperCase();
+            const random = Math.random().toString(36).substring(2, 6).toUpperCase();
+            return `MAT-${timestamp}-${random}`;
+        };
+
+        /**
+         * Adiciona uma nova matrícula ao array de matrículas do usuário.
+         */
+        const updateUserCourseData = (courseId, courseName, turma) => {
+            const userDataString = localStorage.getItem(STORAGE_KEY_USER);
+            let userData = userDataString ? JSON.parse(userDataString) : {};
+
+            // 1. Inicializa o array de matrículas se não existir
+            if (!userData.matriculas) {
+                userData.matriculas = [];
+            }
+            
+            // 2. Cria o novo objeto de matrícula
+            const newMatricula = {
+                id: generateMatriculaId(),
+                cursoId: courseId,
+                nome: courseName,
+                turma: turma,
+                dataMatricula: new Date().toLocaleDateString('pt-BR'),
+                status: 'Matrícula Pendente', // Status inicial
+            };
+
+            // 3. Adiciona a nova matrícula ao array
+            userData.matriculas.push(newMatricula);
+            
+            // Salva o objeto atualizado de volta no localStorage
+            localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(userData));
+        };
+
+        // -------------------------------------------------------------
+        // LÓGICA DE RENDERIZAÇÃO E MATRÍCULA
+        // -------------------------------------------------------------
+
+        const renderCourseDetails = () => {
+            currentCourseId = getUrlParameter('id');
+            const container = document.getElementById('courseDetailsContainer');
+            const course = coursesData.find(c => c.id === currentCourseId);
+
+            if (!course) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 50px;">
+                        <h1 style="color: red;">Curso Não Encontrado!</h1>
+                        <p style="color: var(--muted);">Verifique o link e tente novamente.</p>
+                        <a href="cursos.html" class="btn primary" style="margin-top: 20px;">Voltar ao Catálogo</a>
+                    </div>
+                `;
+                document.getElementById('detailTitle').textContent = 'Erro - VigiaLabs';
+                return;
+            }
+
+            // Armazena o título do curso para usar na matrícula
+            currentCourseTitle = course.title; 
+
+            // Atualiza o título da página
+            document.getElementById('detailTitle').textContent = `${course.title} - Detalhes | VigiaLabs`;
+
+            // Gera o HTML dos módulos
+            const moduleHTML = course.modules.map(mod => `
+                <li>
+                    <strong>${mod.title}</strong>
+                    <span>${mod.content}</span>
+                </li>
+            `).join('');
+            
+            // Renderiza todo o conteúdo do curso
+            container.innerHTML = `
+                <section class="course-header" style="background-image: url('${course.image}');">
+                    <h1>${course.title}</h1>
+                    <p class="sub-heading">${course.description}</p>
+                    
+                    <div style="margin-top: 15px;">
+                        <span class="info-badge"><i class="fas fa-clock"></i> Carga Horária: ${course.cargaHoraria}</span>
+                        <span class="info-badge"><i class="fas fa-calendar-alt"></i> Duração Média: ${course.duracao}</span>
+                        <span class="info-badge"><i class="fas fa-star"></i> Certificado Reconhecido</span>
+                    </div>
+                </section>
+
+                <div class="details-container">
+                    <section class="content-main">
+                        <h2 class="content-section">Descrição Detalhada</h2>
+                        <p>${course.details}</p>
+                        <p>O curso é baseado em uma metodologia prática, com aulas teóricas e laboratórios virtuais/presenciais. Matricule-se e comece sua jornada profissional!</p>
+
+                        <h2 class="content-section">Estrutura Curricular (Módulos)</h2>
+                        <ul class="module-list">${moduleHTML}</ul>
+                    </section>
+
+                    <aside class="sidebar-panel">
+                        <h3>Faça sua Matrícula</h3>
+                        <div class="price-tag">
+                            ${course.price} <small>/ mês</small>
+                        </div>
+                        
+                        <form id="enrollmentForm" action="salvar2.php" method="post">
+                            <div class="form-group">
+                                <label for="nome">Nome Completo</label>
+                                <input type="text" id="nome" name="nome" required placeholder="Seu nome" />
+                            </div>
+                            <div class="form-group">
+                                <label for="telefone">Telefone (WhatsApp)</label>
+                                <input type="tel" id="telefone" name="telefone" required placeholder="(XX) XXXXX-XXXX" />
+                            </div>
+                            <div class="form-group">
+                                <label for="turma">Selecione a Turma/Modalidade</label>
+                                <select id="turma" name="turma" required>
+                                    <option value="">-- Selecione --</option>
+                                    <option value="ead">EAD - Online (Início Imediato)</option>
+                                    <option value="presencial">Presencial (Verifique disponibilidade)</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn primary" style="width: 100%; margin-top: 15px;">
+                                <i class="fas fa-graduation-cap"></i> Confirmar Matrícula
+                            </button>
+                            <p style="text-align: center; color: var(--muted); font-size: 12px; margin-top: 15px;">
+                                Ao confirmar, nossa equipe entrará em contato.
+                            </p>
+                        </form>
+                    </aside>
+                </div>
+            `;
+            
+            setupEnrollmentFormListener();
+        };
+
+        // -------------------------------------------------------------
+    // LÓGICA DE ENVIO DO FORMULÁRIO (COMUNICAÇÃO COM PHP)
+    // -------------------------------------------------------------
+
+    // -------------------------------------------------------------
+        // LÓGICA DE ENVIO DO FORMULÁRIO (ENVIO HTTP PADRÃO)
+        // -------------------------------------------------------------
+
+        const setupEnrollmentFormListener = () => {
+            const enrollmentForm = document.getElementById('enrollmentForm');
+
+            if (enrollmentForm) {
+                enrollmentForm.addEventListener('submit', function(e) {
+                    // Se o usuário não estiver logado, impedimos o envio
+                    if (localStorage.getItem(STORAGE_KEY_SESSION) !== 'true') {
+                        e.preventDefault(); // Impede o envio do formulário
+                        alert('Você precisa estar logado para se matricular. Redirecionando para o login.');
+                        window.location.href = 'login.html';
+                        return;
+                    }
+
+                    // --- LÓGICA LOCAL MANTIDA ---
+                    // Pega o valor da turma selecionada
+                    const selectedTurma = document.getElementById('turma').value;
+
+                    // Adiciona a nova matrícula ao localStorage ANTES do envio do formulário
+                    updateUserCourseData(currentCourseId, currentCourseTitle, selectedTurma);
+
+                    // Indica visualmente que o processo está em andamento (o PHP irá redirecionar)
+                    const submitButton = enrollmentForm.querySelector('button[type="submit"]');
+                    submitButton.disabled = true;
+                    submitButton.textContent = 'Matriculando...';
+
+                    // O formulário é enviado AGORA de forma tradicional para salvar2.php.
+                    // O PHP fará o redirecionamento.
+                });
+            }
+        };
+
+                // Desabilita o botão para evitar cliques duplicados
+                const submitButton = enrollmentForm.querySelector('button[type="submit"]');
+                submitButton.disabled = true;
+                submitButton.textContent = 'Processando...';
+
+                // 2. COLETA OS DADOS PARA ENVIAR AO PHP
+                const formData = new FormData(enrollmentForm);
+                // Adiciona o nome e ID do curso para o PHP salvar junto com Nome, Telefone e Turma
+                formData.append('courseId', currentCourseId);
+                formData.append('courseTitle', currentCourseTitle);
+
+                try {
+                    // 3. ENVIA OS DADOS PARA O PHP
+                    const response = await fetch(enrollmentForm.action, {
+                        method: 'POST',
+                        body: formData // Envia os dados como FormData (mais simples para formulários)
+                    });
+
+                    // 4. LÊ A RESPOSTA JSON DO PHP
+                    const data = await response.json();
+
+                    if (data.status === 'success') {
+
+                        const selectedTurma = formData.get('turma');
+                        updateUserCourseData(currentCourseId, currentCourseTitle, selectedTurma);
+
+                        window.location.href = 'perfil.html';
+
+                    }
+                    else {
+                        // Resposta de erro do PHP
+                        alert('Erro ao processar matrícula: ' + (data.message || 'Erro desconhecido.'));
+                        submitButton.textContent = 'Confirmar Matrícula';
+                        submitButton.disabled = false;
+                    }
+
+                } catch (error) {
+                    console.error('Erro de conexão ou JSON inválido:', error);
+                    alert('Erro na comunicação com o servidor. Tente novamente.');
+                    submitButton.textContent = 'Confirmar Matrícula';
+                    submitButton.disabled = false;
+                }
+            });
+    };
+
+    // Note: Mantive a função updateUserCourseData() para atualizar o localStorage,
+    // mas ela deve ser considerada uma solução temporária,
+    // pois o ideal é que perfil.html busque dados no DB, não no localStorage.
+        const successModal = document.getElementById('successModal');
+        };
+
+
+        // -------------------------------------------------------------
+        // LÓGICA DO MODAL DE SUCESSO E ANIMAÇÃO
+        // -------------------------------------------------------------
+        const successModal = document.getElementById('successModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalContent = successModal.querySelector('.modal-content');
+
+        function showSuccessModal() {
+            successModal.classList.add('visible');
+            createConfetti();
+        }
+
+        function hideSuccessModal() {
+            successModal.classList.remove('visible');
+            modalContent.querySelectorAll('.confetti').forEach(c => c.remove());
+        }
+
+        // 🚨 CORREÇÃO APLICADA: Redireciona para cursos.html
+        closeModalBtn.addEventListener('click', () => {
+            hideSuccessModal();
+            window.location.href = 'cursos.html'; 
+        });
+
+        // Simulação de confetes
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) { 
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                const x = Math.random() * modalContent.offsetWidth - 20; 
+                const y = Math.random() * -50; 
+                const xEnd = Math.random() * 300 - 150; 
+                const r = Math.random() * 360; 
+                const rEnd = Math.random() * 720; 
+
+                confetti.style.setProperty('--x', `${x}px`);
+                confetti.style.setProperty('--y', `${y}px`);
+                confetti.style.setProperty('--x-end', `${xEnd}px`);
+                confetti.style.setProperty('--r', `${r}deg`);
+                confetti.style.setProperty('--r-end', `${rEnd}deg`);
+                confetti.style.animationDelay = `${Math.random() * 0.5}s`; 
+                
+                modalContent.appendChild(confetti);
+            }
+        }
+
+
+        window.onload = () => {
+            renderCourseDetails(); 
+        };
+    </script>
+</body>
+</html>
